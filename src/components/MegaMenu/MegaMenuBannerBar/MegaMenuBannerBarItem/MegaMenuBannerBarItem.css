@@ -50,7 +50,7 @@
     overflow: hidden;
     max-height: 3em;
     text-overflow: ellipsis;
-    word-wrap: break-word;
+    overflow-wrap: break-word;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
   }

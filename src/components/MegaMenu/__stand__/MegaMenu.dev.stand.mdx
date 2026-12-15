@@ -297,7 +297,7 @@ export type MegaMenuBannerBarDefaultItem = {
   description?: string;
   image?: string;
   as?: AsTags;
-  attributes?: JSX.IntrinsicElements[AsTags];
+  attributes?: React.JSX.IntrinsicElements[AsTags];
 };
 
 export type MegaMenuBannerBarPropView = 'vertical' | 'horizontal';
@@ -317,7 +317,7 @@ export type MegaMenuBannerBarPropGetItemAs<ITEM> = (
 ) => AsTags | undefined;
 export type MegaMenuBannerBarPropGetItemAttributes<ITEM> = (
   item: ITEM,
-) => JSX.IntrinsicElements[AsTags] | undefined;
+) => React.JSX.IntrinsicElements[AsTags] | undefined;
 
 export type MegaMenuBannerBarPropOnItemClick<ITEM> = (params: {
   e: React.MouseEvent;
@@ -332,7 +332,7 @@ export type MegaMenuBannerBarPropOnItemClick<ITEM> = (params: {
 | `onItemClick?`                   | `MegaMenuBannerBarPropOnItemClick`        | -                           | Событие по нажатию на элемент                                           |
 | `getItemLabel?`                  | `MegaMenuBannerBarPropGetItemLabel`       | `defaultGetItemLabel`       | Функция для определения заголовка элемента                              |
 | `getItemOnClick?`                | `MegaMenuBannerBarPropGetItemOnClick`     | `defaultGetItemOnClick`     | Функция для определения события по нажатию на элемент                   |
-| `getItemDescription?`            | `MegaMenuBannerBarPropGetItemDescription` | `defaultGetItemDescription` | Функция для определения описания элемениа                               |
+| `getItemDescription?`            | `MegaMenuBannerBarPropGetItemDescription` | `defaultGetItemDescription` | Функция для определения описания элемента                               |
 | `getItemImage?`                  | `MegaMenuBannerBarPropGetItemImage`       | `defaultGetItemImage`       | Функция для определения картинки элемента                               |
 | `getItemAs?`                     | `MegaMenuBannerBarPropGetItemAs`          | `defaultGetItemAs`          | Функция для определения тега элемента                                   |
 | `getItemAttributes?`             | `MegaMenuBannerBarPropGetItemAttributes`  | `defaultGetItemAttributes`  | Функция для определения атрибутов элемента                              |
@@ -497,7 +497,7 @@ import { MegaMenuGlobal } from '@consta/header/MegaMenu';
 ```tsx
 export type MegaMenuGlobalDefaultItem = {
   as?: AsTags;
-  attributes?: JSX.IntrinsicElements[AsTags];
+  attributes?: React.JSX.IntrinsicElements[AsTags];
   onClick?: React.MouseEventHandler;
   label: string;
   groupId?: string | number;
@@ -514,7 +514,7 @@ export type MegaMenuGlobalPropGetItemAs<ITEM> = (
 ) => AsTags | undefined;
 export type MegaMenuGlobalPropGetItemAttributes<ITEM> = (
   item: ITEM,
-) => JSX.IntrinsicElements[AsTags] | undefined;
+) => React.JSX.IntrinsicElements[AsTags] | undefined;
 export type MegaMenuGlobalPropGetItemOnClick<ITEM> = (
   item: ITEM,
 ) => React.MouseEventHandler | undefined;
@@ -549,8 +549,8 @@ export type MegaMenuGlobalPropOnGroupClick<GROUP> = (
 | Свойство                    | Тип                                   | По умолчанию               | Описание                                                                |
 | --------------------------- | ------------------------------------- | -------------------------- | ----------------------------------------------------------------------- |
 | `title?`                    | `string`                              | -                          | Заголовок меню                                                          |
-| `maxElements?`              | `number`                              | -                          | Колечестов отображаемых элементов в группе                              |
-| `columns?`                  | `number`                              | 3                          | Количестов колонок с группами                                           |
+| `maxElements?`              | `number`                              | -                          | Количество отображаемых элементов в группе                              |
+| `columns?`                  | `number`                              | 3                          | Количество колонок с группами                                           |
 | `showButtonText?`           | `string`                              | `Ещё`                      | Текст для кнопки в состоянии свернутого списка                          |
 | `hideButtonText?`           | `string`                              | `Скрыть`                   | Текст для кнопки в состоянии раскрытого списка                          |
 | [`items`](#содержимое-меню) | `ITEM[]`                              | -                          | Пункты меню                                                             |
@@ -716,7 +716,7 @@ export type MegaMenuNavBarDefaultItem = {
   iconRight?: IconComponent;
   active?: boolean;
   as?: AsTags;
-  attributes?: JSX.IntrinsicElements[AsTags];
+  attributes?: React.JSX.IntrinsicElements[AsTags];
   onClick?: React.MouseEventHandler;
 };
 
@@ -738,7 +738,7 @@ export type MegaMenuNavBarPropGetItemAs<ITEM> = (
 ) => AsTags | undefined;
 export type MegaMenuNavBarPropGetItemAttributes<ITEM> = (
   item: ITEM,
-) => JSX.IntrinsicElements[AsTags] | undefined;
+) => React.JSX.IntrinsicElements[AsTags] | undefined;
 
 export type MegaMenuNavBarPropOnItemClick<ITEM> = (
   item: ITEM,
@@ -751,7 +751,7 @@ export type MegaMenuNavBarPropOnItemClick<ITEM> = (
 | Свойство                         | Тип                                   | По умолчанию               | Описание                                                                |
 | -------------------------------- | ------------------------------------- | -------------------------- | ----------------------------------------------------------------------- |
 | [`items`](#содержимое-навигации) | `ITEM[]`                              | -                          | Пункты меню                                                             |
-| `onItemClick?`                   | `MegaMenuNavBarPropOnItemClick`       | -                          | Событие по нажаьию на элемент                                           |
+| `onItemClick?`                   | `MegaMenuNavBarPropOnItemClick`       | -                          | Событие по нажатию на элемент                                           |
 | `getItemLabel?`                  | `MegaMenuNavBarPropGetItemLabel`      | `defaultGetItemLabel`      | Функция для определения заголовка элемента                              |
 | `getItemOnClick?`                | `MegaMenuNavBarPropGetItemOnClick`    | `defaultGetItemOnClick`    | Функция для определения события по нажатию на элемент                   |
 | `getItemActive?`                 | `MegaMenuNavBarPropGetItemActive`     | `defaultGetItemActive`     | Функция для определения активен элемент или нет                         |
@@ -850,8 +850,8 @@ export const MegaMenuBoxExample = () => {
 ### Свойства MegaMenuBox
 
 | Свойство           | Тип                              | По умолчанию | Описание                                                                |
-| ------------------ | -------------------------------- | ------------ | ----------------------------------------------------------------------- |
-| `anchorRef?`       | `React.RefObject<HTMLElement>`   | -            | Элемент, относительно которого будет позиционироваться меню             |
+| ------------------ | -------------------------------- | ------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `anchorRef?`       | `React.RefObject<HTMLElement     | null>`       | -                                                                       | Элемент, относительно которого будет позиционироваться меню |
 | `isOpen?`          | `boolean`                        | -            | Возвращает состояние меню: открыто/закрыто                              |
 | `onClickOutside?`  | `(event: MouseEvent) => void`    | -            | Событие по нажатию за пределами меню                                    |
 | `onEsc?`           | `(event: KeyboardEvent) => void` | -            | Событие по нажатию кнопки `ESC`                                         |
@@ -885,7 +885,7 @@ export type MegaMenuDefaultItem = {
   label: string;
   iconLeft?: IconComponent;
   as?: AsTags;
-  attributes?: JSX.IntrinsicElements[AsTags];
+  attributes?: React.JSX.IntrinsicElements[AsTags];
   subMenu?: MegaMenuDefaultItem[];
   onClick?: React.MouseEventHandler;
 };
@@ -901,7 +901,7 @@ export type MegaMenuPropGetItemOnClick<ITEM> = (
 export type MegaMenuPropGetItemAs<ITEM> = (item: ITEM) => AsTags | undefined;
 export type MegaMenuPropGetItemAttributes<ITEM> = (
   item: ITEM,
-) => JSX.IntrinsicElements[AsTags] | undefined;
+) => React.JSX.IntrinsicElements[AsTags] | undefined;
 export type MegaMenuPropGetItemSubMenu<ITEM> = (
   item: ITEM,
 ) => ITEM[] | undefined;

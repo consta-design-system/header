@@ -101,5 +101,4 @@ export type MegaMenuComponent = <
   BANNER = MegaMenuBannerBarDefaultItem,
 >(
   props: MegaMenuProps<ITEM, BANNER>,
-  ref: React.Ref<HTMLDivElement>,
 ) => React.ReactNode;

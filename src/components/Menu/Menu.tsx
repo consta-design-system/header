@@ -7,6 +7,7 @@ import { ContextMenu } from '@consta/uikit/ContextMenu';
 import { animateTimeout } from '@consta/uikit/MixPopoverAnimate';
 import { useDebounce } from '@consta/uikit/useDebounce';
 import { useFlag } from '@consta/uikit/useFlag';
+/* cspell:disable-next-line */
 import { useHideElementsInLine } from '@consta/uikit/useHideElementsInLineDepricated';
 import { useMutableRef } from '@consta/uikit/useMutableRef';
 import React, {

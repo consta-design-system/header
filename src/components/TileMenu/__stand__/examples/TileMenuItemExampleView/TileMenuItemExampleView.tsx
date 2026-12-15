@@ -6,6 +6,7 @@ import {
   TileMenuItemPropView,
   tileMenuItemPropView,
 } from '##/components/TileMenu/TileMenuItem';
+/* cspell:disable-next-line */
 import Image from '##/images/Arhayka.image.jpeg';
 
 export const TileMenuItemExampleView = () => {

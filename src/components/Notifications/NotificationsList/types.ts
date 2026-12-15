@@ -1,4 +1,4 @@
-import { IconProps } from '@consta/icons/Icon';
+import { IconComponent } from '@consta/icons/Icon';
 import { PropsWithHTMLAttributesAndRef } from '@consta/uikit/__internal__/src/utils/types/PropsWithHTMLAttributes';
 
 import {
@@ -56,7 +56,7 @@ export type NotificationsListPropGetActionLabel<ACTION> = (
 ) => string;
 export type NotificationsListPropGetActionIcon<ACTION> = (
   action: ACTION,
-) => React.FC<IconProps> | undefined;
+) => IconComponent | undefined;
 export type NotificationsListPropGetActionOnClick<ACTION> = (
   action: ACTION,
 ) => React.EventHandler<React.MouseEvent> | undefined;

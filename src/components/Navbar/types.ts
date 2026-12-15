@@ -124,7 +124,7 @@ export type NavbarPropGetGroupRightSide<GROUP> = (
 
 export type NavbarPropGetItemRef<ITEM> = (
   item: ITEM,
-) => React.RefObject<HTMLElement> | undefined;
+) => React.RefObject<HTMLElement | null> | undefined;
 
 export type NavbarPropGetItemStatus<ITEM> = (
   item: ITEM,
@@ -228,8 +228,7 @@ export type NavbarItemProps<ITEM = DefaultNavbarItem> =
       getItemRef: NavbarPropGetItemRef<ITEM> | undefined;
       getItemSubMenu: NavbarPropGetItemSubMenu<ITEM> | undefined;
       getItemAdditionalClassName:
-        | NavbarPropGetItemAdditionalClassName<ITEM>
-        | undefined;
+        NavbarPropGetItemAdditionalClassName<ITEM> | undefined;
       level: number;
       getItemSubMenuOpen: NavbarPropGetItemSubMenuOpen<ITEM> | undefined;
       onSubMenuToggle: NavbarPropOnSubMenuToggle<ITEM> | undefined;

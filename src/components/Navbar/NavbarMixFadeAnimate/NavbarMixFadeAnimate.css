@@ -1,13 +1,12 @@
 /*
 свойства:
 --navbar-animate-menu-rail-width - ширина меню в свернутом состоянии
---navbar-animate-menu-draver-width ширина меню в развернутом состоянии
+--navbar-animate-menu-drawer-width ширина меню в развернутом состоянии
 --navbar-animate-transition-timeout - время анимации
  */
 
 .che--NavbarMixFadeAnimate {
-  transition:
-    opacity var(--navbar-animate-transition-timeout, 0.2s)
+  transition: opacity var(--navbar-animate-transition-timeout, 0.2s)
     var(--navbar-animate-opacity-fn);
 
   &_menu {
@@ -15,8 +14,8 @@
       width: var(--navbar-animate-menu-rail-width);
     }
 
-    &_draver {
-      width: var(--navbar-animate-menu-draver-width);
+    &_drawer {
+      width: var(--navbar-animate-menu-drawer-width);
     }
   }
 

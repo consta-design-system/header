@@ -22,7 +22,7 @@ export const spaceMap = {
   s: { pV: 'xs', pH: 'm', mB: '2xs' },
 } as const;
 
-const bageSizeMap = {
+const badgeSizeMap = {
   s: 'xs',
   m: 's',
 } as const;
@@ -61,7 +61,7 @@ const Item = forwardRefWithAs<NavbarRailItemProps, 'div'>((props, ref) => {
         {status && (
           <Badge
             className={cnNavbarItem('Badge')}
-            size={bageSizeMap[size]}
+            size={badgeSizeMap[size]}
             status={status}
             minified
           />

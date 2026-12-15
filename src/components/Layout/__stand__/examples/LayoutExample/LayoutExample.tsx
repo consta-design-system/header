@@ -54,7 +54,7 @@ export const LayoutExample = () => (
   <Example>
     <Layout
       className={cnLayoutExample()}
-      rowTop={{ left: 'лево', center: 'центер', right: 'право' }}
+      rowTop={{ left: 'лево', center: 'центр', right: 'право' }}
       rowCenter={{
         left: <Notifications items={notifications} />,
         center: (
@@ -62,7 +62,7 @@ export const LayoutExample = () => (
         ),
         right: 'право',
       }}
-      rowBottom={{ left: 'лево', center: 'центер', right: 'право' }}
+      rowBottom={{ left: 'лево', center: 'центр', right: 'право' }}
     />
   </Example>
 );

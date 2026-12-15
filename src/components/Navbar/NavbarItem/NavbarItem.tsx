@@ -27,7 +27,7 @@ export const mapLevelSpace = {
   s: 'xl',
 } as const;
 
-export const bageSizeMap = {
+export const badgeSizeMap = {
   s: 'xs',
   m: 's',
 } as const;
@@ -93,7 +93,7 @@ const NavbarItemRender = (
         rightSide={[
           ...(Array.isArray(rightSide) ? rightSide : [rightSide]),
           status ? (
-            <Badge size={bageSizeMap[size]} status={status} minified />
+            <Badge size={badgeSizeMap[size]} status={status} minified />
           ) : undefined,
           subItems?.length ? (
             <NavbarArrow open={open} onClick={handleToggle} />

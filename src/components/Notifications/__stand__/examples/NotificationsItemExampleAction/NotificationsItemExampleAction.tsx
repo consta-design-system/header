@@ -4,6 +4,7 @@ import { Example } from '@consta/stand';
 import React from 'react';
 
 import { NotificationsItem } from '##/components/Notifications/NotificationsItem';
+/* cspell:disable-next-line */
 import Image from '##/images/Arhayka.image.jpeg';
 
 export const NotificationsItemExampleAction = () => {

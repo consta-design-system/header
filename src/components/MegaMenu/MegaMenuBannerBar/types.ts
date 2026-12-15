@@ -59,7 +59,6 @@ export type MegaMenuBannerBarProps<ITEM = MegaMenuBannerBarDefaultItem> =
 
 export type MegaMenuBannerBarComponent = <ITEM = MegaMenuBannerBarDefaultItem>(
   props: MegaMenuBannerBarProps<ITEM>,
-  ref: React.Ref<HTMLDivElement>,
 ) => React.ReactNode;
 
 export type MegaMenuBannerBarItemProps<AS extends AsTags = 'div'> =
@@ -76,5 +75,4 @@ export type MegaMenuBannerBarItemProps<AS extends AsTags = 'div'> =
 
 export type MegaMenuBannerBarItemComponent = <AS extends AsTags = 'div'>(
   props: MegaMenuBannerBarItemProps<AS>,
-  ref: React.Ref<HTMLElement>,
 ) => React.ReactNode;

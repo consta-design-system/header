@@ -28,11 +28,10 @@
   }
 
   &.MixSpace {
-    --space-padding-left:
-      calc(
-        var(--navbar-item-ph) + var(--navbar-item-level) *
+    --space-padding-left: calc(
+      var(--navbar-item-ph) + var(--navbar-item-level) *
         (var(--navbar-item-level-space) + var(--space-2xs))
-      );
+    );
 
     &:last-child {
       --space-margin-bottom: 0;

@@ -258,7 +258,7 @@ const itemsDate: NotificationsListDefaultItem[] = [
     date: new Date(2021, 10, 12, 13, 57, 0),
   },
   {
-    label: 'Третее уведомление',
+    label: 'Третье уведомление',
     description: 'Пока-пока',
     image: 'https://avatars.githubusercontent.com/u/12581569?s=40&v=4',
     date: new Date(),
@@ -323,7 +323,7 @@ const itemsGroups: NotificationsListDefaultItem[] = [
     group: 'not',
   },
   {
-    label: 'Третее уведомление',
+    label: 'Третье уведомление',
     description: 'Пока-пока',
     image: 'https://avatars.githubusercontent.com/u/12581569?s=40&v=4',
     group: 'not',
@@ -391,7 +391,7 @@ type NotificationsListPropItemDateFormat = (date: Date) => string;
 type NotificationsListPropGetActionLabel<ACTION> = (action: ACTION) => string;
 type NotificationsListPropGetActionIcon<ACTION> = (
   action: ACTION,
-) => React.FC<IconProps> | undefined;
+) => IconComponent | undefined;
 type NotificationsListPropGetActionOnClick<ACTION> = (
   action: ACTION,
 ) => React.EventHandler<React.MouseEvent> | undefined;
@@ -475,8 +475,8 @@ const defaultDateFormat = (date: Date): string => {
 | ----------------------------------- | --------------------------------------------- | ------------------------------------------ | ---------------------------------------------------- |
 | [`items`](#список-уведомлений)      | `ITEM[]`                                      | -                                          | Элементы                                             |
 | [`actions?`](#действия)             | `ACTIONS[]`                                   | -                                          | Действия списка                                      |
-| [`groupByDay?`](#группировка)       | `boolean`                                     | -                                          | Групировка элементов по дням                         |
-| [`groupLabelFormat?`](#группировка) | `NotificationsListPropGroupLabelFormat`       | `NotificationsListDefaultGroupLabelFormat` | Групировка элементов по дням                         |
+| [`groupByDay?`](#группировка)       | `boolean`                                     | -                                          | Группировка элементов по дням                        |
+| [`groupLabelFormat?`](#группировка) | `NotificationsListPropGroupLabelFormat`       | `NotificationsListDefaultGroupLabelFormat` | Группировка элементов по дням                        |
 | [`groups?`](#группировка)           | `GROUP_BY_DAY extends true ? never : GROUP[]` | -                                          | Группы                                               |
 | `title?`                            | `string`                                      | -                                          | Заголовок                                            |
 | `onClose?`                          | `React.EventHandler<React.MouseEvent>`        | -                                          | Функция события клика на кнопку около заголовка      |
@@ -492,7 +492,7 @@ const defaultDateFormat = (date: Date): string => {
 | `getItemView?`                      | `NotificationsListPropGetItemView`            | `defaultGetItemView`                       | Функция для определения вида элемента                |
 | [`getActionLabel?`](#действия)      | `NotificationsListPropGetActionLabel`         | `defaultGetActionLabel`                    | Функция для определения заголовка действия           |
 | [`getActionIcon?`](#действия)       | `NotificationsListPropGetActionIcon`          | `defaultGetActionIcon`                     | Функция для определения иконки действия              |
-| [`getActionOnClick?`](#действия)    | `NotificationsListPropGetActionOnClick`       | `defaultGetActionOnClick`                  | Функция для определения функчии действия             |
+| [`getActionOnClick?`](#действия)    | `NotificationsListPropGetActionOnClick`       | `defaultGetActionOnClick`                  | Функция для определения функции действия             |
 | [`getGroupLabel?`](#группировка)    | `NotificationsListPropGetGroupLabel`          | `defaultGetGroupLabel`                     | Функция для определения заголовка группы             |
 | [`getGroupId?`](#группировка)       | `NotificationsListPropGetGroupId`             | `defaultGetGroupId`                        | Функция для определения уникального ключа группы     |
 | `className?`                        | `string`                                      | -                                          | Дополнительный CSS-класс                             |
@@ -655,7 +655,7 @@ export const NotificationsItemExampleRead = () => (
 export type NotificationsItemAction = {
   label: string;
   onClick?: React.EventHandler<React.MouseEvent>;
-  icon?: React.FC<IconProps>;
+  icon?: IconComponent;
 };
 
 export type NotificationsItemBadge = {
@@ -675,7 +675,7 @@ export type NotificationsItemBadge = {
 | [`actions?`](#действия-с-уведомлением) | `NotificationsItemAction`              | -            | Действия уведомления                         |
 | `dateFormat?`                          | `(date: Date) => string`               | -            | Функция форматирования даты                  |
 | [`view?`](#изображение-или-аватар)     | `'user'`<code>&#124;</code>`'default'` | `default`    | Внешний вид                                  |
-| `onClick?`                             | `React.EventHandler<React.MouseEvent>` | -            | Оброботчик события клика на уведомление      |
+| `onClick?`                             | `React.EventHandler<React.MouseEvent>` | -            | Обработчик события клика на уведомление      |
 | `actionsMenuOpened?`                   | `boolean`                              | `false`      | Флаг раскрыт ли список действий по умолчанию |
 | `className?`                           | `string`                               | -            | Дополнительный CSS-класс                     |
 | `ref?`                                 | `React.Ref<HTMLDivElement>`            | -            | Ссылка на корневой DOM-элемент               |
@@ -700,8 +700,8 @@ import {
 | ----------------------------------- | --------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | [`items`](#список-уведомлений)      | `ITEM[]`                                      | -                                          | Элементы (см. [NotificationsList](#свойства-notificationslist))                                             |
 | [`actions?`](#действия)             | `ACTIONS[]`                                   | -                                          | Действия списка (см. [NotificationsList](#свойства-notificationslist))                                      |
-| [`groupByDay?`](#группировка)       | `boolean`                                     | -                                          | Групировка элементов по дням (см. [NotificationsList](#свойства-notificationslist))                         |
-| [`groupLabelFormat?`](#группировка) | `NotificationsListPropGroupLabelFormat`       | `NotificationsListDefaultGroupLabelFormat` | Групировка элементов по дням (см. [NotificationsList](#свойства-notificationslist))                         |
+| [`groupByDay?`](#группировка)       | `boolean`                                     | -                                          | Группировка элементов по дням (см. [NotificationsList](#свойства-notificationslist))                        |
+| [`groupLabelFormat?`](#группировка) | `NotificationsListPropGroupLabelFormat`       | `NotificationsListDefaultGroupLabelFormat` | Группировка элементов по дням (см. [NotificationsList](#свойства-notificationslist))                        |
 | [`groups?`](#группировка)           | `GROUP_BY_DAY extends true ? never : GROUP[]` | -                                          | Группы (см. [NotificationsList](#свойства-notificationslist))                                               |
 | `title?`                            | `string`                                      | -                                          | Заголовок (см. [NotificationsList](#свойства-notificationslist))                                            |
 | `itemDateFormat`                    | `NotificationsListPropItemDateFormat`         | `defaultDateFormat`                        | Функция форматирования даты элемента (см. [NotificationsList](#свойства-notificationslist))                 |
@@ -716,7 +716,7 @@ import {
 | `getItemView?`                      | `NotificationsListPropGetItemView`            | `defaultGetItemView`                       | Функция для определения вида элемента (см. [NotificationsList](#свойства-notificationslist))                |
 | [`getActionLabel?`](#действия)      | `NotificationsListPropGetActionLabel`         | `defaultGetActionLabel`                    | Функция для определения заголовка действия (см. [NotificationsList](#свойства-notificationslist))           |
 | [`getActionIcon?`](#действия)       | `NotificationsListPropGetActionIcon`          | `defaultGetActionIcon`                     | Функция для определения иконки действия (см. [NotificationsList](#свойства-notificationslist))              |
-| `getActionOnClick?`](#действия)     | `NotificationsListPropGetActionOnClick`       | `defaultGetActionOnClick`                  | Функция для определения функчии действия (см. [NotificationsList](#свойства-notificationslist))             |
+| `getActionOnClick?`](#действия)     | `NotificationsListPropGetActionOnClick`       | `defaultGetActionOnClick`                  | Функция для определения функции действия (см. [NotificationsList](#свойства-notificationslist))             |
 | [`getGroupLabel?`](#группировка)    | `NotificationsListPropGetGroupLabel`          | `defaultGetGroupLabel`                     | Функция для определения заголовка группы (см. [NotificationsList](#свойства-notificationslist))             |
 | [`getGroupId?`](#группировка)       | `NotificationsListPropGetGroupId`             | `defaultGetGroupId`                        | Функция для определения уникального ключа группы (см. [NotificationsList](#свойства-notificationslist))     |
 | [`isMobile?`](#мобильная-версия)    | `boolean`                                     | -                                          | Мобильный вид                                                                                               |

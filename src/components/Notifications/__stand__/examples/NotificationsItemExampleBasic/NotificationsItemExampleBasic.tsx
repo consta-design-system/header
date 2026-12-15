@@ -2,6 +2,7 @@ import { Example } from '@consta/stand';
 import React from 'react';
 
 import { NotificationsItem } from '##/components/Notifications/NotificationsItem';
+/* cspell:disable-next-line */
 import Image from '##/images/Arhayka.image.jpeg';
 
 const date = new Date(2021, 10, 12, 13, 57, 0);

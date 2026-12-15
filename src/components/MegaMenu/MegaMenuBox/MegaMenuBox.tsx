@@ -5,9 +5,9 @@ import {
   usePortalContext,
 } from '@consta/uikit/PortalWithTheme';
 import { useTheme } from '@consta/uikit/Theme';
+import { Transition } from '@consta/uikit/Transition';
 import { useClickOutside } from '@consta/uikit/useClickOutside';
 import React, { useMemo, useRef } from 'react';
-import { Transition } from 'react-transition-group';
 
 import { cn } from '##/utils/bem';
 
@@ -17,7 +17,7 @@ const cnMegaMenuBox = cn('MegaMenuBox');
 
 const ContextConsumer: React.FC<{
   onClickOutside?: (event: MouseEvent) => void;
-  ignoreClicksInsideRefs?: ReadonlyArray<React.RefObject<HTMLElement>>;
+  ignoreClicksInsideRefs?: ReadonlyArray<React.RefObject<HTMLElement | null>>;
   children: React.ReactNode;
 }> = ({ onClickOutside, children, ignoreClicksInsideRefs }) => {
   const { refs } = usePortalContext();
@@ -62,7 +62,7 @@ export const MegaMenuBox = (props: MegaMenuBoxProps) => {
   }, [offsetProp, anchorRef?.current]);
 
   return (
-    <Transition in={isOpen} unmountOnExit timeout={240} nodeRef={containerRef}>
+    <Transition in={isOpen} unmountOnExit timeout={240}>
       {(animate) => (
         <PortalWithTheme
           preset={theme}

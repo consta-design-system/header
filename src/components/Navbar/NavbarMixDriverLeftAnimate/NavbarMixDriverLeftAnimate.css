@@ -1,7 +1,7 @@
 /*
 свойства:
 --navbar-animate-menu-rail-width - ширина меню в свернутом состоянии
---navbar-animate-menu-draver-width ширина меню в развернутом состоянии
+--navbar-animate-menu-drawer-width ширина меню в развернутом состоянии
 --navbar-animate-transition-timeout - время анимации
 
  */
@@ -13,19 +13,17 @@
 
   &_menu {
     &_rail {
-      --navbar-animate-transform-exited:
-        translateX(
-          calc(var(--navbar-animate-menu-rail-width) * -1)
-        );
+      --navbar-animate-transform-exited: translateX(
+        calc(var(--navbar-animate-menu-rail-width) * -1)
+      );
       width: var(--navbar-animate-menu-rail-width);
     }
 
-    &_draver {
-      --navbar-animate-transform-exited:
-        translateX(
-          calc(var(--navbar-animate-menu-draver-width))
-        );
-      width: var(--navbar-animate-menu-draver-width);
+    &_drawer {
+      --navbar-animate-transform-exited: translateX(
+        calc(var(--navbar-animate-menu-drawer-width))
+      );
+      width: var(--navbar-animate-menu-drawer-width);
     }
   }
 

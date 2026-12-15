@@ -7,10 +7,10 @@ import {
 } from '@consta/uikit/MixPopoverAnimate';
 import { cnMixPopoverArrow } from '@consta/uikit/MixPopoverArrow';
 import { Direction, Popover } from '@consta/uikit/Popover';
+import { Transition } from '@consta/uikit/Transition';
 import { useFlag } from '@consta/uikit/useFlag';
 import { useForkRef } from '@consta/uikit/useForkRef';
 import React, { forwardRef, useRef, useState } from 'react';
-import { Transition } from 'react-transition-group';
 
 import { Sidebar } from '##/components/Sidebar';
 import { cn } from '##/utils/bem';
@@ -51,7 +51,6 @@ export const PopoverButton = forwardRef<HTMLButtonElement, PopoverButtonProps>(
     );
 
     const buttonRef = useRef<HTMLButtonElement>(null);
-    const popoverRef = useRef<HTMLDivElement>(null);
 
     const handleClick: React.MouseEventHandler = (e) => {
       onClick?.(e);
@@ -87,12 +86,7 @@ export const PopoverButton = forwardRef<HTMLButtonElement, PopoverButtonProps>(
               : children}
           </Sidebar>
         ) : (
-          <Transition
-            timeout={animateTimeout}
-            unmountOnExit
-            in={isOpen}
-            nodeRef={popoverRef}
-          >
+          <Transition timeout={animateTimeout} unmountOnExit in={isOpen}>
             {(animate) => (
               <Popover
                 className={cnPopoverButton('Popover', [
@@ -110,7 +104,6 @@ export const PopoverButton = forwardRef<HTMLButtonElement, PopoverButtonProps>(
                   ['--popover-arrow-offset' as string]: `${DEFAULT_POPOVER_ARROW_OFFSET}px`,
                   zIndex,
                 }}
-                ref={popoverRef}
                 onClickOutside={setIsOpen.off}
               >
                 <div

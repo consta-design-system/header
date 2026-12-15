@@ -1,12 +1,11 @@
 import './VerticalMenu.css';
 
-import { cnForCssTransition } from '@consta/uikit/__internal__/src/utils/cnForCssTransition';
+import { Transition, TransitionGroupNode } from '@consta/uikit/Transition';
 import { useDebounce } from '@consta/uikit/useDebounce';
 import { useFlag } from '@consta/uikit/useFlag';
 import { useMutableRef } from '@consta/uikit/useMutableRef';
 import { useRefs } from '@consta/uikit/useRefs';
 import React, { forwardRef, useCallback, useEffect, useState } from 'react';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
 
 import { getItemClick } from '##/helpers/getItemClick';
 import { cn } from '##/utils/bem';
@@ -21,8 +20,6 @@ import {
 import { VerticalMenuLevel } from './VerticalMenuLevel/VerticalMenuLevel';
 
 export const cnVerticalMenu = cn('VerticalMenu');
-
-const transitionCn = cnForCssTransition(cnVerticalMenu, 'Level');
 
 const VerticalMenuRender = (
   props: VerticalMenuProps,
@@ -113,46 +110,47 @@ const VerticalMenuRender = (
       className={cnVerticalMenu({ animationBack }, [className])}
       ref={ref}
     >
-      <TransitionGroup enter exit className={cnVerticalMenu('Levels')}>
+      <TransitionGroupNode>
         {levels.map((level, index) => {
           const levelNum = index + 1;
           if (levelNum >= levels.length) {
             return (
-              <CSSTransition
-                classNames={transitionCn}
-                key={levelNum}
-                timeout={250}
-                nodeRef={levelRefs[index]}
-              >
-                <VerticalMenuLevel
-                  ref={levelRefs[index]}
-                  id={level.id}
-                  items={level.items}
-                  label={level.label}
-                  addLevel={addLevel}
-                  removeLevel={removeLevel}
-                  className={cnVerticalMenu('Level', {
-                    current: levelNum === levels.length,
-                  })}
-                  key={levelNum}
-                  header={index === 0 && header}
-                  footer={index === 0 && footer}
-                  getItemActive={getItemActive}
-                  getItemHref={getItemHref}
-                  getItemLabel={getItemLabel}
-                  getItemOnClick={(menuItem) =>
-                    getItemClick(menuItem, getItemOnClick, onItemClick)
-                  }
-                  getItemTarget={getItemTarget}
-                  getItemSubMenu={getItemSubMenu}
-                  getItemGroup={getItemGroup}
-                />
-              </CSSTransition>
+              <Transition key={levelNum} timeout={250}>
+                {(animate, appear) => {
+                  return (
+                    <VerticalMenuLevel
+                      ref={levelRefs[index]}
+                      id={level.id}
+                      items={level.items}
+                      label={level.label}
+                      addLevel={addLevel}
+                      removeLevel={removeLevel}
+                      className={cnVerticalMenu('Level', {
+                        current: levelNum === levels.length,
+                        animate,
+                        appear,
+                      })}
+                      key={levelNum}
+                      header={index === 0 && header}
+                      footer={index === 0 && footer}
+                      getItemActive={getItemActive}
+                      getItemHref={getItemHref}
+                      getItemLabel={getItemLabel}
+                      getItemOnClick={(menuItem) =>
+                        getItemClick(menuItem, getItemOnClick, onItemClick)
+                      }
+                      getItemTarget={getItemTarget}
+                      getItemSubMenu={getItemSubMenu}
+                      getItemGroup={getItemGroup}
+                    />
+                  );
+                }}
+              </Transition>
             );
           }
           return null;
         })}
-      </TransitionGroup>
+      </TransitionGroupNode>
     </div>
   );
 };

@@ -33,7 +33,7 @@ export const Layout = forwardRef(
         )}
         {rowBottom && (
           <LayoutRow
-            className={cnLayout('Row', { botton: true })}
+            className={cnLayout('Row', { bottom: true })}
             content={rowBottom}
             height="s"
           />

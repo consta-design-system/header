@@ -49,7 +49,7 @@
   }
 
   &-Label.Text {
-    color: currentColor;
+    color: currentcolor;
   }
 
   &-Badge {

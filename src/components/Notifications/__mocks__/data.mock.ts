@@ -1,6 +1,7 @@
 import { IconEye } from '@consta/icons/IconEye';
 import { IconTrash } from '@consta/icons/IconTrash';
 
+/* cspell:disable-next-line */
 import Image1 from '##/images/Arhayka.image.jpeg';
 import Image from '##/images/Gizeasy.image.jpeg';
 
@@ -278,7 +279,7 @@ export const itemsDate: NotificationsListDefaultItem[] = [
     date: new Date(2021, 10, 12, 13, 57, 0),
   },
   {
-    label: 'Третее уведомление',
+    label: 'Третье уведомление',
     description: 'Пока-пока',
     image: Image1,
     date: new Date(),
@@ -329,7 +330,7 @@ export const itemsGroups: NotificationsListDefaultItem[] = [
     group: 'not',
   },
   {
-    label: 'Третее уведомление',
+    label: 'Третье уведомление',
     description: 'Пока-пока',
     image: Image1,
     group: 'not',

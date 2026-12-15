@@ -56,7 +56,7 @@ const defaultGetBannerImage: MegaMenuBannerBarPropGetItemImage<
 const defaultGetBannerAs: MegaMenuBannerBarPropGetItemAs<
   MegaMenuBannerBarDefaultItem
 > = (item) => item.as;
-const defaultGetBannerAttributees: MegaMenuBannerBarPropGetItemAttributes<
+const defaultGetBannerAttributes: MegaMenuBannerBarPropGetItemAttributes<
   MegaMenuBannerBarDefaultItem
 > = (item) => item.attributes;
 
@@ -72,7 +72,7 @@ export const withDefaultGetters = (props: MegaMenuProps) => ({
   getItemSubMenu: props.getItemSubMenu || defaultGetItemSubMenu,
   // MegaMenuBannerBar
   getBannerAs: props.getBannerAs || defaultGetBannerAs,
-  getBannerAttributes: props.getBannerAttributes || defaultGetBannerAttributees,
+  getBannerAttributes: props.getBannerAttributes || defaultGetBannerAttributes,
   getBannerLabel: props.getBannerLabel || defaultGetBannerLabel,
   getBannerOnClick: props.getBannerOnClick || defaultGetBannerOnClick,
   getBannerImage: props.getBannerImage || defaultGetBannerImage,
