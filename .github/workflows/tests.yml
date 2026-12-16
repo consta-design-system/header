@@ -8,6 +8,9 @@ on:
       - reopened
       - synchronize
 
+permissions:
+  contents: read
+
 # Отмена дублей запусков (замена rokroskar/workflow-run-cleanup-action)
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
