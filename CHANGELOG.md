@@ -1,5 +1,10 @@
 # Changelog
 
+## v3.3.0 (16/12/2026)
+- [chore: update deps (#70)](https://github.com/consta-design-system/header/commit/69a9c14754548a11763f5308496ca422a2a5d05f) - [@gizeasy](https://github.com/gizeasy)
+
+--------------------
+
 ## v3.2.0 (14/05/2026)
 - [chore(deps): update date-fns](https://github.com/consta-design-system/header/commit/78b35a92af67e9606ce9c6740f3db14847934676) - [@gizeasy](https://github.com/gizeasy)
 
