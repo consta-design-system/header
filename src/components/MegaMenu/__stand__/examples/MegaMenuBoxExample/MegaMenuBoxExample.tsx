@@ -50,22 +50,27 @@ const getSubMenu = (prefix?: string) => [
     subMenu: [
       {
         key: `${prefix ? `${prefix}.` : ''}2.1`,
+        /* cspell:disable-next-line */
         label: 'Бошняково',
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.2`,
+        /* cspell:disable-next-line */
         label: 'Горнозаводская',
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.3`,
+        /* cspell:disable-next-line */
         label: 'Гундоровская',
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.4`,
+        /* cspell:disable-next-line */
         label: 'Мгачи',
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.5`,
+        /* cspell:disable-next-line */
         label: 'Коркинский угольный разрез',
       },
     ],

@@ -14,7 +14,7 @@ const cnMegaMenuVariants = cn('MegaMenuVariants');
 const Variants = () => {
   const contentType = useSelect(
     'contentType',
-    ['onlynav', 'onlymenu', 'full'],
+    ['onlyNav', 'onlyMenu', 'full'],
     'full',
   );
   const withBanners = useBoolean('withBanners', true);
@@ -31,10 +31,10 @@ const Variants = () => {
   const [isOpen, setIsOpen] = useFlag();
 
   const items = useMemo(() => {
-    if (contentType === 'onlynav') {
+    if (contentType === 'onlyNav') {
       return getItems(false);
     }
-    if (contentType === 'onlymenu') {
+    if (contentType === 'onlyMenu') {
       return getSubMenu();
     }
     return getItems(true);
@@ -52,7 +52,7 @@ const Variants = () => {
           onItemClick={(item) => console.log(item)}
           items={items}
           banners={
-            withBanners && contentType !== 'onlynav' ? banners : undefined
+            withBanners && contentType !== 'onlyNav' ? banners : undefined
           }
         />
       </MegaMenuBox>

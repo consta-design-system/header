@@ -66,7 +66,6 @@ export type MegaMenuNavBarProps<ITEM = MegaMenuNavBarDefaultItem> =
 
 export type MegaMenuNavBarComponent = <ITEM = MegaMenuNavBarDefaultItem>(
   props: MegaMenuNavBarProps<ITEM>,
-  ref: React.Ref<HTMLDivElement>,
 ) => React.ReactNode;
 
 export type MegaMenuNavBarItemProps<AS extends AsTags = 'div'> =
@@ -83,5 +82,4 @@ export type MegaMenuNavBarItemProps<AS extends AsTags = 'div'> =
 
 export type MegaMenuNavBarItemComponent = <AS extends AsTags = 'div'>(
   props: MegaMenuNavBarItemProps<AS>,
-  ref: React.Ref<HTMLElement>,
 ) => React.ReactNode;

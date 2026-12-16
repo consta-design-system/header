@@ -62,7 +62,7 @@ export const NavbarRailVariants = () => {
   const size = useSelect('size', navbarPropSize, defaultNavbarPropSize) || 'm';
   const form = useSelect('form', navbarPropForm, defaultNavbarPropForm);
   const getItemStatus = useDefaultGetter('status');
-  const getItemlabel = useDefaultGetter('label');
+  const getItemLabel = useDefaultGetter('label');
   const getItemTooltip = useBoolean('tooltip', true)
     ? (item: DefaultNavbarRailItem) => item.label
     : undefined;
@@ -70,8 +70,8 @@ export const NavbarRailVariants = () => {
   return (
     <div style={{ height: '100%', width: '100%', overflow: 'auto' }}>
       <NavbarRail
-        style={{ width: getItemlabel ? mapWidth[size] : 160 }}
-        getItemLabel={getItemlabel}
+        style={{ width: getItemLabel ? mapWidth[size] : 160 }}
+        getItemLabel={getItemLabel}
         form={form}
         items={menu}
         getItemStatus={getItemStatus}

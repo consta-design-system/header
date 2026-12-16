@@ -100,7 +100,6 @@ export type MegaMenuGlobalComponent = <
   GROUP = MegaMenuGlobalDefaultGroup,
 >(
   props: MegaMenuGlobalProps<ITEM, GROUP>,
-  ref: React.Ref<HTMLDivElement>,
 ) => React.ReactNode;
 
 export type MegaMenuGlobalGroupProps<ITEM = MegaMenuGlobalDefaultItem> =
@@ -118,7 +117,6 @@ export type MegaMenuGlobalGroupProps<ITEM = MegaMenuGlobalDefaultItem> =
 
 export type MegaMenuGlobalGroupComponent = <ITEM = MegaMenuGlobalDefaultItem>(
   props: MegaMenuGlobalGroupProps<ITEM>,
-  ref: React.Ref<HTMLDivElement>,
 ) => React.ReactNode;
 
 export type MegaMenuGlobalItemProps<AS extends AsTags = 'div'> =
@@ -132,5 +130,4 @@ export type MegaMenuGlobalItemProps<AS extends AsTags = 'div'> =
 
 export type MegaMenuGlobalItemComponent = <AS extends AsTags = 'div'>(
   props: MegaMenuGlobalItemProps<AS>,
-  ref: React.Ref<HTMLElement>,
 ) => React.ReactNode;

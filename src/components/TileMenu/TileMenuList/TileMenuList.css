@@ -5,8 +5,7 @@
   &_view {
     &_cards {
       grid-template-columns: repeat(3, 1fr);
-      grid-row-gap: var(--space-2xs);
-      grid-column-gap: var(--space-2xs);
+      gap: var(--space-2xs) var(--space-2xs);
     }
 
     &_lines {
@@ -15,7 +14,7 @@
 
     &_twoLines {
       grid-template-columns: repeat(2, 1fr);
-      grid-column-gap: calc(var(--space-xl) + var(--space-2xs));
+      column-gap: calc(var(--space-xl) + var(--space-2xs));
     }
   }
 }

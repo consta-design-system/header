@@ -39,7 +39,7 @@ const NavbarRailRender = (
         return (
           <NavbarRailItem
             {...((getItemAttributes?.(item) ||
-              {}) as JSX.IntrinsicElements['div'])}
+              {}) as React.JSX.IntrinsicElements['div'])}
             key={index}
             as={getItemAs?.(item)}
             size={size}

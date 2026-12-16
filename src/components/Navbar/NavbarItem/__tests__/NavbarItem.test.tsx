@@ -143,7 +143,7 @@ describe('Компонент NavbarItem', () => {
       expect(badge).not.toBeInTheDocument();
     });
 
-    it('должен комбинировать rightSide с Badge и subMeny', () => {
+    it('должен комбинировать rightSide с Badge и subMenu', () => {
       const itemWithEverything: DefaultNavbarItem = {
         label: 'Item with Everything',
         rightSide: [
@@ -575,7 +575,7 @@ describe('Компонент NavbarItem', () => {
       });
     });
 
-    describe('Cascade subMenuu с контролируемым состоянием', () => {
+    describe('Cascade subMenu с контролируемым состоянием', () => {
       const deepNestedItems: DefaultNavbarItem = {
         label: 'Level 1',
         subMenu: [
@@ -847,8 +847,9 @@ describe('Компонент NavbarItem', () => {
 
         getItemLabel: (item: CustomNavbarItem) => item.name,
         getItemActive: (item: CustomNavbarItem) => item.isActive,
-        getItemIcon: (item: CustomNavbarItem) => () =>
-          <span data-testid={`icon-${item.iconName}`}>{item.iconName}</span>,
+        getItemIcon: (item: CustomNavbarItem) => () => (
+          <span data-testid={`icon-${item.iconName}`}>{item.iconName}</span>
+        ),
         getItemStatus: (item: CustomNavbarItem) => item.badge as any,
         getItemSubMenu: (item: CustomNavbarItem) => item.children,
         getItemAdditionalClassName: (item: CustomNavbarItem) =>

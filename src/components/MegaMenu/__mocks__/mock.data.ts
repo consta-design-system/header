@@ -50,6 +50,7 @@ export const getSubMenu: (prefix?: string) => MegaMenuDefaultItem[] = (
     subMenu: [
       {
         key: `${prefix ? `${prefix}.` : ''}2.1`,
+        /* cspell:disable-next-line */
         label: `Бошняково ${prefix}`,
       },
       {
@@ -58,14 +59,17 @@ export const getSubMenu: (prefix?: string) => MegaMenuDefaultItem[] = (
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.3`,
+        /* cspell:disable-next-line */
         label: `Гундоровская ${prefix}`,
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.4`,
+        /* cspell:disable-next-line */
         label: `Мгачи ${prefix}`,
       },
       {
         key: `${prefix ? `${prefix}.` : ''}2.5`,
+        /* cspell:disable-next-line */
         label: `Коркинский угольный разрез ${prefix}`,
       },
     ],

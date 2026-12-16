@@ -132,7 +132,7 @@ export const MegaMenu = (props: MegaMenuProps) => {
               ...getItemAttributes(item),
               onMouseEnter: (e: React.MouseEvent<HTMLDivElement>) =>
                 handleNavBarMouseEnter(e, item),
-            } as AsTagAttribute<'div'>)
+            }) as AsTagAttribute<'div'>
           }
           getItemIconLeft={({ item }) => getItemIconLeft(item)}
           getItemLabel={({ item }) => getItemLabel(item)}

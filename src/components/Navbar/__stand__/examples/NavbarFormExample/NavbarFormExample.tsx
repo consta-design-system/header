@@ -8,7 +8,7 @@ const getItemLabel = (item: string) => item;
 
 const form = [...navbarPropForm];
 
-export const NavbaFormExample = () => (
+export const NavbarFormExample = () => (
   <Example
     col={{ 2: 0, 3: 600 }}
     items={form}

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - v4
   pull_request:
     types:
       - opened
@@ -24,7 +25,7 @@ jobs:
       # Устанавливаем Node.JS для сборки приложения
       - uses: actions/setup-node@v1
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Install yarn
         id: yarn-setup

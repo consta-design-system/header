@@ -6,7 +6,7 @@ export type MegaMenuBoxProps = PropsWithHTMLAttributesAndRef<
     isOpen?: boolean;
     onClickOutside?: (event: MouseEvent) => void;
     onEsc?: (event: KeyboardEvent) => void;
-    anchorRef?: React.RefObject<HTMLElement>;
+    anchorRef?: React.RefObject<HTMLElement | null>;
     maxContentWidth?: number;
   },
   HTMLDivElement

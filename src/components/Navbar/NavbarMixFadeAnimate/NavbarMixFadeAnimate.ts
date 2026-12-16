@@ -4,7 +4,7 @@ import { cn } from '##/utils/bem';
 
 type Mods = {
   animate?: 'entered' | 'entering' | 'exiting' | 'exited' | 'unmounted';
-  menu: 'rail' | 'draver';
+  menu: 'rail' | 'drawer';
 };
 
 type Cn = (mods?: Mods | null, mix?: Array<string | undefined>) => string;

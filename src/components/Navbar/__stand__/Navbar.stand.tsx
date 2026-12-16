@@ -5,6 +5,7 @@ export default createStand({
   id: 'Navbar',
   group: 'components',
   description: 'Навигация',
+  /* cspell:disable-next-line */
   alias: ['меню', 'сайдбар', 'sidebar', 'навигация', 'навбар'],
   version: '3.0.0',
   status: 'stable',

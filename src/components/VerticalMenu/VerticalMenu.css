@@ -4,20 +4,16 @@
   &_animationBack {
     .che--VerticalMenu-Level {
       &_animate {
-        &_enter {
-          transform: translate(-100%);
-        }
-
-        &_enterActive {
-          transform: translate(0);
-        }
-
-        &_exit {
-          transform: translate(0);
-        }
-
-        &_exitActive {
+        &_exiting,
+        &_exited {
+          opacity: 0;
           transform: translate(100%);
+        }
+
+        &_exiting.che--VerticalMenu-Level_appear,
+        &_exited.che--VerticalMenu-Level_appear {
+          opacity: 0;
+          transform: translate(-100%);
         }
       }
     }
@@ -25,10 +21,7 @@
 
   &-Level {
     position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
+    inset: 0;
     pointer-events: none;
 
     &_current {
@@ -36,31 +29,31 @@
     }
 
     &_animate {
-      &_enter,
-      &_enterActive,
-      &_exit,
-      &_exitActive {
-        transition: transform 0.25s, opacity 0.25s;
+      &_entered,
+      &_entering,
+      &_exiting,
+      &_exited {
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
       }
 
-      &_enter {
-        opacity: 0;
-        transform: translate(100%);
-      }
-
-      &_enterActive {
+      &_entered,
+      &_entering {
         opacity: 1;
         transform: translate(0);
       }
 
-      &_exit {
-        opacity: 1;
-        transform: translate(0);
-      }
-
-      &_exitActive {
+      &_exiting,
+      &_exited {
         opacity: 0;
         transform: translate(-100%);
+      }
+
+      &_exiting.che--VerticalMenu-Level_appear,
+      &_exited.che--VerticalMenu-Level_appear {
+        opacity: 0;
+        transform: translate(100%);
       }
     }
   }

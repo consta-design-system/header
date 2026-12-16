@@ -72,7 +72,7 @@ export const Variants = () => {
       view={view}
       items={items}
       isMobile={isMobile}
-      listClassName={cnTileMenuVariants('List', { isDesctop: !isMobile }, [
+      listClassName={cnTileMenuVariants('List', { isDesktop: !isMobile }, [
         listClassName,
       ])}
       title={title}

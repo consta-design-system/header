@@ -55,6 +55,7 @@ const items = [
     subMenu: [
       {
         key: '2.1',
+        /* cspell:disable-next-line */
         label: 'Бошняково',
       },
       {
@@ -63,14 +64,17 @@ const items = [
       },
       {
         key: '2.3',
+        /* cspell:disable-next-line */
         label: 'Гундоровская',
       },
       {
         key: '2.4',
+        /* cspell:disable-next-line */
         label: 'Мгачи',
       },
       {
         key: '2.5',
+        /* cspell:disable-next-line */
         label: 'Коркинский угольный разрез',
       },
     ],
